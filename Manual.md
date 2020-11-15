@@ -94,16 +94,7 @@ The control and accessibility information here vaguely corresponds with defaults
 
 Here's a great place to specify include your EULA, product warranty, and usage rights information, as well as the *excessive* amount of text required to document the open source libraries powering your game.
 
-The license section more or less replicates Ren'Py's documentation page on the same. The Ren'Py library comes with its own license file, which mentions the licenses of all the code it depends on. It also includes license files for Deja Vu Sans and OpenDyslexic.
 
-Similarly, the CSS and javascript files included with this manual template have copyright information at the top. Better safe than sorry, but if you absolutely hate how this long-ass section looks, you probably don't need to include all the information on code open source licenses.
-
-However, you should definitely include license info on any copyrighted works used with permission as well as any visual/sound assets that are linkware or Creative Commons-licensed, <u>especially</u> if you don't mention these in the credits at the end of your game.
-
-- Removed ability to change font and use of DejaVu Sans: remove respective font copyright information
-- Not releasing on Steam: remove the section on the Steamworks API.
-- Added additional third-party Python modules: mention them here.
-- Removed dynamic table of contents from manual: remove "Pure JS Table of Contents" from copyrights
 
 ### Intermediate steps
 #### Styling the manual
@@ -113,19 +104,6 @@ This template includes some basic styling and elements from [Spectre.css](https:
 
 #### Changing file structure
 If you change this file structure around (like moving the main file into the "help" folder), remember to update file paths pointing to license pages and assets in `help.html`.
-
-For clarity, you may want to delete any files in the help folder you don't end up using, such as images.
-
-The following license files are not used by Ren'Py or its dependencies, and can thus be deleted from the folder if you don't need them:
-* cc3-human
-* cc3
-* cc4
-* iconmonstr
-* pixabay
-* unlicense
-
-#### Adding new licenses
-If you need to reference a license that's not included in under *help/licenses*, make a copy of *help/licenses/template.html* and use it to create your own license page. Yeah, you have to format everything manually. Now you know how it feels to be me for a day.
 
 ## Removing this feature
 If you don't like the built-in HTML manual (wow rude):
