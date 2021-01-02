@@ -52,8 +52,7 @@ One advantage of separating by platform is that your launch options don't need u
     "local_path": "dlc/**.*"
   }
 ```
-1. Under `launch_options`, edit each `executable` value to mach `build.executable_name` (*build.rpy*).
- - Remove any platforms here that don't apply to your game.
+1. Under `launch_options`, edit each `executable` value to mach `build.executable_name` (*build.rpy*). Remove any platforms here that don't apply to your game.
 
 #### Optional steps
 1. Each manifest `label` can be whatever you want, but should be unique across manifests. You will need this label name when setting up Discord store channels.
