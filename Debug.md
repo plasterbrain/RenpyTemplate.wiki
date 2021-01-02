@@ -1,4 +1,4 @@
-# Debug Settings and Tools (*dev/*)
+# Debug Settings and Tools (*developer/*)
 This is your toolkit for testing your game.
 
 ## How to use this file
