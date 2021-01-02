@@ -64,9 +64,9 @@ This boilerplate manual includes a basic troubleshooting section, minimum system
 Here's an overview of the sections. With each section there's a list of non-obvious changes you'll have to make depending on the characteristics of your game. The list omits obvious points like "if you added a feature, you should mention that feature," so use your noggin!
 
 #### Section 1: Introduction
-According to the documentation, Ren'Py-built games support down to Windows XP/Vista and Mac OS X 10.6 (Snow Leopard), so that's what's written by default.
+According to the documentation, Ren'Py-built games support down to Windows XP/Vista and macOS X 10.6 (Snow Leopard), so that's what's written by default.
 
-- Releasing your game on Steam: change the [minimum Windows/Mac requirements](https://partner.steamgames.com/doc/store/application/platforms) to Windows 7 and Mac OS X 10.11 (El Capitan).
+- Releasing your game on Steam: change the [minimum Windows/Mac requirements](https://partner.steamgames.com/doc/store/application/platforms) to Windows 7 and macOS X 10.11 (El Capitan).
 - Releasing your game on Itch app but not Steam: change the [minimum Windows requirements](https://itch.io/docs/app/faq#im-using-windows-xp-windows-vista-and-the-app-doesn-and-rsquot-work) to Windows 7.
 - Changed `config.save_directory` to None: remove the section on separate save folders.
 
