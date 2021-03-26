@@ -36,27 +36,27 @@ I will nonetheless include here, for your reference, a list of the required attr
 1. Due to libjpeg-turbo's reliance on Independent JPEG Group software, "accompanying documentation" should include the text, "This software is based in part on the work of the Independent JPEG Group." And why shouldn't it? We're all grateful for JPEGs.
 1. BSD 3-licensed libraries (ANGLE, GLEW, and libjpeg-turbo) need their associated copyright notice, as well as the license text, in "the documentation and/or other materials provided with the distribution."
 1. FreeType requires acknowledgement "somewhere in your documentation." Their recommended format is, "Portions of this software are copyright © 2002-2019 The FreeType Project (www.freetype.org). All rights reserved."
-1. Python's license wording suggests the copyright notice/license text should be "retained" when distributing Python or a modified version of Python, and not much else. However, the <a href="https://wiki.python.org/moin/PythonSoftwareFoundationLicenseFaq#Can_I_bundle_Python_with_my_non-open-source_application.3F">license FAQ</a> explains you should exlicitly include a copy of the license (including the historical Python "license stack"). The license requests the notice, "Copyright (c) 2001, 2002, 2003, 2004, 2005, 2006 Python Software Foundation; All Rights Reserved," as well as a mention Python's registered trademark status, as recommended by the FAQ.
+1. Python's license wording suggests the copyright notice/license text should be "retained" when distributing Python or a modified version of Python, and not much else. However, the [license FAQ](https://wiki.python.org/moin/PythonSoftwareFoundationLicenseFaq#Can_I_bundle_Python_with_my_non-open-source_application.3F) explains you should exlicitly include a copy of the license (including the historical Python "license stack"). The license requests the notice, "Copyright (c) 2001, 2002, 2003, 2004, 2005, 2006 Python Software Foundation; All Rights Reserved," as well as a mention Python's registered trademark status, as recommended by the FAQ.
 
 ### Optional steps
 Ren'Py, and therefore this project, operate on the assumption that linking to an online version of the source code for LGPL-licensed components fulfills the license's requirements.
 1. For better compliance, you should update the Pygame_sdl2 link in the template's manual to link against a specific release version [specific release version](https://github.com/renpy/pygame_sdl2/releases) based on which version of Ren'Py you're using.
-1. If you want, you can include a written offer to send anyone who requests it a copy of the LGPL source code, valid for three years, which you will totally and definitely follow up on. You are allowed to charge money to cover the costs of distribution if you're sending it as a CD and such. That's kind of fun!
+1. If you want, you can include a written offer to send anyone who requests it a copy of the LGPL source code, valid for three years, which you will totally and definitely follow up on. You are allowed to charge money to cover the costs of distribution if you're sending it as a CD and such. That's kind of fun, and there's no clause against responding to anyone who asks for this service with "Are you kidding me?"
 
 ### Things you can safely remove
 - (*gpl2.html*) Entire file if you haven't included any GPL-licensed libraries in your game.
 - (*cc3-human.html*, *iconmonstr.html*, *pixabay.html*, *unlicense.html*) Entire files if you don't want them. These are included for convenience but are not necessary even if you use assets under their licenses.
-- (*cc3.html*, *cc4.html*) Entire files **if you did not use any resources under Creative Commons 3.0 or 4.0, respectively**.
-- (*artistic2.html*) Entire file **if you are not using the web updater** and have not included anything else using this license.
-- (*ftl.html*) Entire file. Including the FreeType License itself is not a requirement.
-    - (*help.html*) Remove the link to the Freetype License.
+- (*cc3.html*, *cc4.html*) Entire files if you did not use any resources under Creative Commons 3.0 or 4.0, respectively.
+- (*artistic2.html*) Entire file if you are not using the web updater and have not included anything else using this license.
+- (*ftl.html*) Entire file. Including the FreeType License itself is not a requirement when distributing the binaries.
+    - (*help.html*) Remember to remove the link to the Freetype License if you removed the file.
 - (*bzip2.html*, *libpng.html*, *zlib.html*) Entire file. Zlib-licensed libraries (including bzip2 and libpng) don't actually require attribution or license info.
-    - (*help.html*) Remove copyright notices of zlib-licensed software.
+    - (*help.html*) Remove copyright notices of zlib-licensed software if you're so inclined.
 
-#### What if I don't want to use the manual?
-If you are using additional libraries and assets, such as fonts, you will need to find other ways to attribute them, if necessary, such as by including appropriate license files in your game folder.
+#### What if I don't want to include a game manual?
+If you are using libraries and assets, such as fonts, that are not distributed with Ren'Py by default, you will need to find another way to attribute them, if necessary, such as by including the appropriate license files in your game folder.
 
-Notwithstanding additional dependencies specific to your game, you should be safe relying solely on Ren'Py's included LICENSE file. This file includes various attributions, full text of generic licenses, and links to the engine's various online repos for broad LGPL-compliance.
+For dependencies and fonts included with Ren'Py by default, you should be safe relying solely on Ren'Py's included LICENSE file. This file includes various attributions, full text of generic licenses, and links to the engine's various online repos for broad LGPL-compliance.
 
 ## Instructions for including license info in your "About" screen
 ### Required steps
@@ -64,9 +64,9 @@ Notwithstanding additional dependencies specific to your game, you should be saf
 
 ## Instructions for including license info in your project files/folders
 ### Required steps
-1. If you use Ren'Py extensions or modules, such as they are, created by other users, check to ensure you are complying with license requirements. Most are MIT-licensed. If you are building your game with only *.rpyc* files available and/or the licenses explicitly request attribution, you should probably mention these extensions in your documentation. If your uncompiiled *.rpy* files are part of the distributed game, including the license text and copyright notice at the top of the file(s) is sufficient.
+1. If you use Ren'Py (*.rpy*) scripts made by other users in your game, check to ensure you are complying with license requirements. Most are MIT-licensed. If you are building your game with only *.rpyc* files available and/or the licenses explicitly request attribution, you should probably mention these extensions in your documentation. If your uncompiiled *.rpy* files are part of the distributed game, including the license text and copyright notice at the top of the file(s) is probably sufficient.
 
-~~This is me with my IANAL hat on, but MIT is the "I don't really care, just pick something" of licenses for indie open source developers, meaning nobody's going to come after you if you do this incorrectly. Casually ignoring or abbreviating the attribution requirement is pretty common.~~
+~~This is me with my IANAL hat on, but MIT is the "I don't really care, just pick something" of licenses for indie open source developers, meaning nobody's going to come after you if you do this incorrectly. Casually ignoring or abbreviating the attribution requirement is pretty common juuuust saying~~
 
 ### Maybe required steps
 1. It's generally believed that iOS app store DRM requirements are incompatible with LGPL software, as the point of the license is to let end users compile their own versions of the LGPL library. [Pytom explains his approach to this problem here](https://github.com/renpy/pygame_sdl2/issues/109#issuecomment-412156973). If you manage to get a project working on iPhones, ensure your distribution is LGPL-compliant to the best of your ability.
