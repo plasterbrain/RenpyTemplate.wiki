@@ -8,11 +8,13 @@ To solve this dilemma, when you create a Ren'Py project from the launcher itself
 This page will describe the way license attributions are handled in the project template as well as legal considerations if you want to roll your own manual and/or "About" screen.
 
 ## What's in the copyright section
-In this project template, I have removed the in-game about screen and instead included a wealth of license information in the manual file, where I believe it is best suited.
+In this project template, I have removed the in-game about screen and instead included a wealth of license information in the manual file, where I believe it is best suited. :)
 
 The game manual includes all the copyright notices you likely need for a default distribution of Ren'Py-built software. The copyright names and years found therein correspond to the dependency versions listed at [renpy-deps/source](https://github.com/renpy/renpy-deps/tree/9624732daacd7cada869e7fda8488d14471f2b38/source).
 
-Based on my research (read "Googling"), I've also corrected what I believe to be outdated or inaccurate parts of Ren'Py's online license page:
+The wording under these notices lists various licenses as "the [library name] license," rather than the name of the generic license. This is in the interest of making the guide accessible to screenreader users who may choose to pull a list of all document links without context.
+
+Based on my research (read "fierce Googling"), I've also corrected what I believe to be outdated or inaccurate parts of Ren'Py's online license page:
 - FreeType is listed as being under the FTL rather than zlib.
 - libjpeg-turbo is under the BSD-3, zlib, and IJG licenses, rather than the LGPL
 - py2exe is not mentioned since I don't think it's distributed with built games.
@@ -29,11 +31,11 @@ Based on my research (read "Googling"), I've also corrected what I believe to be
 
 Various dependency licenses included with Ren'Py require attribution in your "documentation." Whether "documentation" for your game refers to Ren'Py's online documentation or your own game manual is up to you and your non-existent team of indie game lawyers to decide.
 
-I will nonetheless include here, for your reference, a list of these, which are fulfilled by the template game manual out of the box but may be pertinent if you decide to create your own manual or not use one at all.
+I will nonetheless include here, for your reference, a list of the required attributions, which are included in the template manual already, but may be pertinent if you decide to create your own manual or not use one at all.
 
 1. Due to libjpeg-turbo's reliance on Independent JPEG Group software, "accompanying documentation" should include the text, "This software is based in part on the work of the Independent JPEG Group." And why shouldn't it? We're all grateful for JPEGs.
 1. BSD 3-licensed libraries (ANGLE, GLEW, and libjpeg-turbo) need their associated copyright notice, as well as the license text, in "the documentation and/or other materials provided with the distribution."
-1. FreeType requires acknowledgement "somewhere in your documentation." Their recommended format is, "Portions of this software are copyright © 2006-2012 The FreeType Project (www.freetype.org). All rights reserved." (2006-2012 is the copyright year listing for FreeType 2.4.11, the version I believe is included with Ren'Py.)
+1. FreeType requires acknowledgement "somewhere in your documentation." Their recommended format is, "Portions of this software are copyright © 2002-2019 The FreeType Project (www.freetype.org). All rights reserved."
 1. Python's license wording suggests the copyright notice/license text should be "retained" when distributing Python or a modified version of Python, and not much else. However, the <a href="https://wiki.python.org/moin/PythonSoftwareFoundationLicenseFaq#Can_I_bundle_Python_with_my_non-open-source_application.3F">license FAQ</a> explains you should exlicitly include a copy of the license (including the historical Python "license stack"). The license requests the notice, "Copyright (c) 2001, 2002, 2003, 2004, 2005, 2006 Python Software Foundation; All Rights Reserved," as well as a mention Python's registered trademark status, as recommended by the FAQ.
 
 ### Optional steps
@@ -47,9 +49,9 @@ Ren'Py, and therefore this project, operate on the assumption that linking to an
 - (*cc3.html*, *cc4.html*) Entire files **if you did not use any resources under Creative Commons 3.0 or 4.0, respectively**.
 - (*artistic2.html*) Entire file **if you are not using the web updater** and have not included anything else using this license.
 - (*ftl.html*) Entire file. Including the FreeType License itself is not a requirement.
-	- (*help.html*) Remove the link to the Freetype License.
+    - (*help.html*) Remove the link to the Freetype License.
 - (*bzip2.html*, *libpng.html*, *zlib.html*) Entire file. Zlib-licensed libraries (including bzip2 and libpng) don't actually require attribution or license info.
-	- (*help.html*) Remove copyright notices of zlib-licensed software.
+    - (*help.html*) Remove copyright notices of zlib-licensed software.
 
 #### What if I don't want to use the manual?
 If you are using additional libraries and assets, such as fonts, you will need to find other ways to attribute them, if necessary, such as by including appropriate license files in your game folder.
