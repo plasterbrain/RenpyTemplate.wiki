@@ -1,60 +1,66 @@
 # Getting started
-Hello, and welcome to my downright inexcusably excessive documentation for this project! It's important to read at least some of this, as I would consider fine-tuning a Ren'Py project to be like defusing a bomb.
+Welcome to the downright *inexcusably* excessive documentation for this Ren'Py template. Fine-tuning a Ren'Py project is often like defusing a bomb, so read at least some of this carefully!
 
-## How to read these docs
+## Some wiki formatting
 To keep things as clear as possible for those with little background in coding, I've tried to follow some consistent, if arbitrary, formatting rules:
 
-- Variables, keys, and functions are represented as inline code, e.g. `config.version`.
-- File names, folders, and extensions are in italics, e.g. *config.rpy*.
-- Function parameter names are in bold, e.g. **should_reload**.
-- Values are in plain text, e.g. "string" or True.
+- Variables, keys, and functions &mdash; `config.version` (code)
+- File names, folders, and extensions &mdash; *config.rpy* (italics)
+- Parameter names &mdash; **should_reload** (bold)
+- Variable/parameter values &mdash; True (plaintext)
 
-## How to use this template
-### Project file structure
-The project template is a folder with various scripts and config files, a sub-directory called *tools* with [some useful development stuff](/Tools.md), and a sub-directory called *ProjectName*, which is your base Ren'Py project folder.
+## Intalling & starting a project
+Project sort of works like the default setup you get when you create a new visual novel in the launcher but *way* more complex.
 
-This base project directory contains *game*, the folder where your Ren'Py scripts, images, videos, and sounds go. It also has a *help* folder and a file called *help.html*, which comprise your [game manual](/Manual).
+You'll see it's a folder with scripts, config files, and some directories:
 
-Finally, *steam_appid.txt* and *.itch.toml* are configuration files that will be distributed with your game, as they help Steam and the Itch app respectively to launch it correctly.
+- *ProjectTemplate*
+	-  *ProjectName* &mdash; Ren'Py project folder. Rename this!
+		- *game* &mdash; folder for game scripts, images, videos, and sounds
+		- *help.html* &mdash; your [game manual](/Manual)
+		- *help* &mdash; assets for the manual
+	- *tools* &mdash; [some useful development scripts](/Tools.md)
 
-The *tools* folder and files outside the *ProjectName* directory are useful for development but will not be compiled or shipped with your game build.
+To run this project from the Ren'Py launcher, you have three options:
+1. Change your projects directory in the Ren'Py launcher Preferences to *ProjectTemplate*
+1. Move *ProjectName* to your existing Ren'Py projects directory (but don't delete *ProjectTemplate*)
+1. (Windows) Add Ren'Py to your PATH variable. Edit `launch.ps1` and `reset.ps1` so "ProjectName" matches whatever you changed the folder name to. Now you can use `launch.bat` and `reset.bat` to run the game and clear persistent data, respectively.
 
-To get started with a new project:
-1. Download a copy of this template
-1. Rename *ProjectName* to whatever you want.
-1. Move *ProjectName* to your Ren'Py projects directory so you can access it from the Ren'Py launcher.
-  - Alternatively, on Windows, the two batch scripts in the main template directory will let you launch the game (and clear persistent data) from anywhere, provided you edit them to point to your new *ProjectName* folder and have Ren'Py in your PATH variable.
-1. Start editing!
+## Editing project script files
+The only things you'll need to edit for the most part are some variables. You can find most information about how each variable works through their comments and comment headings.
+- `## ---! {Some Heading}` &mdash; blindly deleting the code described below will change the game and/or throw an error.
+- `## --- {Some Heading}` &mdash; code below is either commented out or just redeclares a default; you can delete it safely.
+- `## {Some comment}` &mdash; more information! wow!
+- `#{...}` &mdash; (note no space) commented-out code; remove the pound sign to make this code functional.
 
-### Code conventions
-#### Init blocks and Python statements
-Most variables are defined in init blocks. This is mostly so I could indent them, making inline commentary more distinguishable from section headings. However, non-preference variables can also be set using a `define` statement, outside of any blocks. This has the added benefit of declaring the given variable as a constant.
+Version numbers (e.g. `(6.9.9)`) before variable names show the version of Ren'Py a config variable was added in if I could find it.
 
-Preference variables are set using `default`. I couldn't really avoid that one since the `default` statement handles setting up "default" preference values in a persistent dictionary.
+>You don't have to edit all variables and there are some you shouldn't touch unless you know what you're doing.
 
-`init offset = {number}` and `init {number} python:` statements affect the order in which the code underneath is run. In cases where the offset is not 0 (the default), There will be a comment explaining why the offset is needed. Often this can be If you move the code to another file, make sure that init offset comes with it, or Ren'Py will either throw an Exception or ignore the code entirely. Similarly, the `python early:` block is used to specially mark code that needs to run before persistent data is loaded.
+When editing files, you'll sometimes notice a long `#--------{...}` line used to separate code blocks into sections:
+- Top section &mdash; contains variables you may want to edit.
+- Middle section (if present) &mdash; contains helpful predefined variables you don't *need* to edit but may want to reference in your screens, styles, and code.
+- Bottom section &mdash; do not edit unless you know what you're doing! Contains functions and programmatically defined variables (e.g., created using list/dictionary comprehension).
 
-#### Inline comments
-Comments beginning with two pound signs ("##") are informational. Comments begining with a single pound sign ("#") are disabled code.
+### Variable names/conventions
+Screen text, character names, and other string variables may be wrapped in `_()`. That's Python's `gettext` function. Ren'Py uses it to generate translations.
 
-Most variables have an inline comment heading describing what they do. If I found out what version of Ren'Py it was added in, the patch number is listed in parentheses. The variables are usually pretty simple, but the code is lengthy because there's lot of settings and I tend to wax poetic on like, stuff I wish I knew when I first started using Ren'Py.
+Text outside of story dialogue should use this function to be added to the list of translateable strings.
+- Text enclosed in `_()`, with one underscore, is translated when it is shown.
+- Text enclosed in `__()`, with two underscores, is translated immediately, making this function suitable for more programmatic usage.
 
-Variables with "## ---!" in their heading (with an exclamation mark) will affect the project if they are deleted from the script, either because they have been set to a non-default value or because they are something custom I added. Variables with a "## ---" heading (no exclamation mark) are redeclarations of default Ren'Py values, there for your reference, so they can be safely deleted from the file if you don't want to change their value.
+Variable names in all caps are <u>constants</u>: they are never changed after being defined, only used for reference by other stuff.
 
-A long "#--------..." line is sometimes used to separate init blocks into sections: The top-most section contains variables you may want to edit. The bottom-most section is reserved for functions and "automatic" variable declarations (e.g., created using list/dictionary comprehension). You don't need to touch them unless you know what you're doing. Finally, the middle section, if there is one, contains helpful predefined variables you don't need to edit, but may want to reference in your screens, styles, and other code.
+Variables ending in "\_names" and "\_map" are dictionaries. "\_names" variables will have their order defined by an associated "\_list" variable.
 
-#### Variables
-There are some pairs of variables that end in "\_list" and "\_names". The "list" variable is a list of code-accessible items (usually represented as text strings) presented in the order they should be read by the script. The "names" variable is a Python dictionary. It has the same items as the list, now mapped to some properties, like human-readable names (like "variable1": \_\_("Cool Variable!")).
+### Init blocks and Python statements
+Preference variables must be set using a `default` statement, as this handles setting up  initial preference values in a persistent dictionary.
 
-The reason we need two is because Python dictionaries don't remember the order of their items. The combined effect is the ability to loop over a list of items (such as screens) in our preferred order while accessing useful information about each one.
+However, non-preference variables can also be set using a `define` statement, which has the arguable performance benefit of declaring it as a constant. However, I've defined most of them inside init blocks for indentation purposes.
 
-Variables ending in "\_map" are also dictionaries.
+Most of these blocks will run with default priority. Some have an offset specified (e.g. using `init offset = {number}` or `init {number} python:`) for specific reasons that are commented. If you move the code in them to another file, keep that same offset value or Ren'Py will either ignore your code or raise an Exception.
 
-Screen text, character names, and other string variables may be wrapped in `_()`. That's Python's `gettext` function, and Ren'Py uses it to generate translations. Text outside of story dialogue should use this function to be added to the list of translateable strings. Text enclosed in `_()`, with one underscore, is translated when it is shown. Text enclosed in `__()`, with two underscores, is translated immediately, making this function suitable for more programmatic usage.
+Similarly, `python early:` blocks contain code that needs to run before persistent data is loaded.
 
-Variable names in all caps are constant, defined in that one statement and then used for reference elsewhere -- never actually changed.
-
-#### Functions
-Functions are documented using numpydoc inline documentation conventions. I don't know why. But like, why not?
-
-Functions beginning with an underscore are usually intended to be called by other functions rather than directly.
+### Functions
+Functions are documented using numpydoc inline documentation conventions. The ones beginning with an underscore are usually intended to be called by other functions rather than directly.

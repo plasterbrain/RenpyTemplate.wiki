@@ -1,195 +1,190 @@
 # Building your game (*devtools/dev_build.rpy*)
-These instructions cover building/uploading your game for desktop platforms using the Windows build/upload scripts in the template folder.
+>How to build and upload your game on Windows using the included scripts
 
-## Setting up distribution builds for fun and profit
-In this guide, we'll build a version of the game for Windows/Ubuntu and optionally one for Mac. We'll then push separate Windows, Linux, and Mac versions of the game to Itch and/or Steam, including only the relevant files for each platform (excluding the Python libs for other platforms saves like 40mb! WOW!).
+## Creating distribution builds for fun and profit 😎
+In this guide, we'll build one version of the game with files for both Windows and Linux, and then optionally one for Mac.
+
+We'll then upload separate Windows, Linux, and Mac versions of the game to itch.io/Steam. This is so users only have to download files relevant for their platform (which saves at least 40 MB).
+
+### Should you build your game for Macs?
+Starting with macOS Catalina (10.15), macOS by default will only run apps that are [notarized](https://developer.apple.com/documentation/xcode/notarizing_macos_software_before_distribution). Notarization is a tedious and nerdy process that requires owning a physical Mac as well as a $99 annual Apple Developer subscription.
+
+itch.io lets you upload non-notarized game builds compatible with Mojave (10.14) and earlier. Steam, however (as of mid-October 2019), requires notarization for games to be listed as macOS-compatible.
+
+Relatively few of your players will likely be using exclusively macOS, so it may be a practical choice to only release your game for Windows and Ubuntu (Linux).
+
+## Setting up your first build
+### Step 0: Setting up Steam uploads
+1. On the Steamworks website, set up your account, your game app, a game package, and separate depots for your platforms (Windows/Ubuntu/macOS 10.15+).
+1. Download Steamworks SDK and put it somewhere on your computer. Remember this file path, as you will need it for the build scripts.
+1. Move the *.vdf* files in *tools* to your Steamworks SDK folder, under *ContentBuilder/scripts*.
+
+### Step 0: Setting up for itch.io uploads
+1. [Download and install Butler and add it to your path](https://itch.io/docs/butler/installing.html).
+
 
 We'll also build the game with the *developer* folder in-tact, so that you'll have access to those tools when testing a compiled version, and so your beta testers (if any) have console access.
 
-### On building for Mac
-If you receive email newsletters from any form of indie software company, you probably already know that since Catalina (10.15), macOS will only run apps that are [notarized](https://developer.apple.com/documentation/xcode/notarizing_macos_software_before_distribution). Notarization is a tedious and programmy process that requires a Mac as well as a $99 annual Apple Developer subscription.
+### Step 1: Configuration settings
+In *version.txt*:
+1. If you haven't already, set the **contents** of this file to your current game version (for example, `1.0.0`).
+    - It is recommended (required for Mac) to use [*semver*, or "semantic versioning," format](https://www.geeksforgeeks.org/introduction-semantic-versioning/).
+    - ⚙️ This is used as part of the default build folder name, *Info.plist* (if `CFBundleShortVersionString` is not explicitly set), and the Ren'Py Web Updater.
+    - ⚙️ Updating *version.txt* will set `config.version` and `build.version` automatically.
 
-"That sucks! How do I get around it?!" you may ask. On itch.io, you are welcome to ignore this requirement and put up a non-notarized Mac version for Mojave (10.14) and earlier. However, this isn't possible on Steam, which as of mid-October 2019 requires Catalina-compatiblity for games to be listed as available on Mac.
+In *developer/dev_build.rpy*:
+1. Set `build.name` to the name of your game.
 
-I don't as of yet have instructions on the notarization process, but I've left in the basic Mac-specific steps regardless.
+In *tools/build.ps1*:
+1. `Steamworks` - Edit the "c://steamworks/" part to the location of the Steamworks SDK on your computer. If you're not uploading to Steam, you can set this to wherever you want Ren'Py to put your compiled games.
+1. `Renpy` - Edit "c://Program Files/RenPy" to point to the location of the Ren'Py program folder on your computer
+1. `ProjectDir` - Ensure this matches the name of your game project folder (e.g. "ProjectName").
+1. `BuildExe` - Set to match `build.executable_name`.
+1. `BuildDir` - Set to match `build.directory_name`.
 
-## Your first build
-If you are not releasing your game on Mac, ignore the "Mac-exclusive" sections.
+In *tools/upload.bat*:
+1. If not publishing to Steam, remove the section labeled ":: (Steam) All Builds" and ignore the next two entries:
+1. `steamlogin` - Set to the username of your [Steamworks build account](https://partner.steamgames.com/doc/sdk/uploading#Build_Account).
+1. `steampass` - Set to the password of your Steamworks build account. (Remember not to push this file to a public git repository.)
+1. If not publishing to itch.io/Itch, remove the sections following the ":: (Itch)" headings and ignore the below steps.
+1. `itchbuilddir` - Set to match `build.directory_name`.
+1. `itchbuildexe` - Set to match `buildexe`.
+1. `itchname` - Set to match your Itch.io Username/Project handle.
 
-### Step 1: Settings
+Using a directory-wide find/replace in *{STEAMWORKS}/ContentBuilder/scripts* (Steam only):
+1. `{APP ID}` - Your Steam app ID
+1. `{Comment}` - A comment for your first build, without quotations.
+1. `{STEAMWORKS}` - The location of Steamworks on your computer, without quotations or trailing slash.
+1. `{build.directory_name}` - Set to `build.directory_name`.
+1. `{build.executable_name}` - Set to `build.executable_name`.
+1. `{WINDOWS DEPOT ID}` - Your Windows-exclusive depot ID
+1. `{LINUX DEPOT ID}` - Your Linux-exclusive depot ID
+1. `{MAC DEPOT ID}` - Your Mac-exclusive depot ID
 
-#### Required steps
-1. Set `build.name` is the name of your project, without spaces or any other special characters.
-1. Set your first build version with `config.version` (by updating *version.txt*). `build.version` inherits from this value, and is used for the build folder name if not set, the *Info.plist* file on Mac builds if `CFBundleShortVersionString` is not set, and the web updater.
+In *plist.info* (macOS only):
+- Use `CFBundleDisplayName` to set the nane of your game app that users will see. *Don't* use `CFBundleName` for this -- it's limited to 15 characters and only shown as fallback.
+- [`CFBundleSpokenName`](https://developer.apple.com/library/archive/documentation/General/Reference/InfoPlistKeyReference/Articles/CoreFoundationKeys.html#//apple_ref/doc/uid/TP40009249-SW3) provides a phonetic spelling of your game's name for text-to-speech on macOS 10.10 (Yosemite) and later. Set this value if your game's name is likely to be mispronounced by text-to-speech.
+- Ensure `CFBundleShortVersionString` is in semver format if you used some other format for `build.version`.
+- [`CFBundleDevelopmentRegion`](https://developer.apple.com/documentation/bundleresources/information_property_list/cfbundledevelopmentregion) should match your development language/region. This project template assumes you're using American/US English.
+- I based `LSMinimumSystemVersion` on the minimum supported OS version given in the Ren'Py documentation (10.6). You can delete this key/value pair, but don't change it to another version unless you know what you're doing.
+- [`LSApplicationCategoryType`](https://developer.apple.com/documentation/bundleresources/information_property_list/lsapplicationcategorytype) is set to "Simulation Games" by default, which should be adequate, though there are a few other categories to pick from (including the more general "Games") if needed.
+- [`NSHumanReadableCopyright`](https://developer.apple.com/documentation/bundleresources/information_property_list/nshumanreadablecopyright) lets you add some copyright text, if you like.
+- [`CFBundleVersion`](https://developer.apple.com/documentation/bundleresources/information_property_list/cfbundleversion) is a private build number. By default, it is set interally by Ren'Py based on the current time. This is because it needs to be incremented with every new upload to the App Store. Do <u>not</u> set this value manually, unless you have your own system for incrementing the build number. The format should be semver, though it is less strict than the public-facing version requirements -- you are allowed to omit sections (e.g. using "10" for "10.0.0") or add extraneous ones, which are ignored.
 
-#### Maybe required steps
-1. These guidelines assume you're compiling builds using Ren'Py from the command line (which has a **--dest** flag to set the build destination). If you want to use the Ren'Py launcher instead, and to specify the name of the folder where the builds go, add a line to set `build.destination` to this value.
+### Step 2. Organizing your game files
+Ren'Py uses `build.classify()` to set which files are included in each build.
 
-##### Mac-exclusive
-1. `CFBundleShortVersionString` is the public-facing version number. Ensure this is in semver format (e.g. "1.2.3") if you are using some other format for `build.version`.
-1. [`CFBundleDevelopmentRegion`](https://developer.apple.com/documentation/bundleresources/information_property_list/cfbundledevelopmentregion) should match your development language/region. If you are not using US English, change the value from the one I have set.
-1. `LSMinimumSystemVersion` is set to match Ren'Py's minimum requirements (10.6+). You can delete it, but don't change it to another version unless you know what you're doing.
-
-### Optional steps
-1. Set `build.executable_name` to adjust the name of the *.app*, *.exe*, and *.sh* files that launch your game on various platforms.
-1. Set `build.directory_name` to change the name of your build folder. The package name (such as "win" or "mac") gets appended to it. If you're using the given build script, the name doesn't matter.
-
-#### Mac builds
-1. `CFBundleDisplayName` is the user-facing version of your game's name. If you want to use an explicit name specifically in your *Info.plist* file for some reason, set `CFBundleDisplayName`. `CFBundleName` is limited to 15 characters and only shown to users as a fallback if the display name is missing.
-1. [`CFBundleSpokenName`](https://developer.apple.com/library/archive/documentation/General/Reference/InfoPlistKeyReference/Articles/CoreFoundationKeys.html#//apple_ref/doc/uid/TP40009249-SW3) provides a phonetic spelling of your game's name for text-to-speech on macOS 10.10 (Yosemite) and later. Uncomment and set it if you think your game might be mispronounced for users with impaired vision.
-1. [`LSApplicationCategoryType`](https://developer.apple.com/documentation/bundleresources/information_property_list/lsapplicationcategorytype) is "Simulation Games" by default, which should be adequate, though there are a few other categories to pick from (including the more general "Games") if needed.
-1. [`NSHumanReadableCopyright`](https://developer.apple.com/documentation/bundleresources/information_property_list/nshumanreadablecopyright) lets you add some copyright text. Fun!
-
-[`CFBundleVersion`](https://developer.apple.com/documentation/bundleresources/information_property_list/cfbundleversion) is a private build number. By default, it is set interally by Ren'Py based on the current time. This is because it needs to be incremented with every new upload to the App Store. As such, I would recommend <u>not</u> manually setting this value, unless you want to use your own system to increment the number on each build. The format should be semver, though it is less strict than the public-facing version requirements -- you are allowed to omit sections (e.g. using "10" for "10.0.0") or add extraneous ones, which are ignored.
-
-### Step 2. Organizing files
-To decide which files to build and when to build them, we'll need to use `build.classify()`.
-
-As the nature of projects varies widely, pretty much all steps in this section fall under "maybe required," so make sure to read everything carefully.
-
-#### Ignoring/excluding files
-In the course of development, you may have accrued some files in your project directory which you don't want to distribute to the public, such as uncompressed files (like *.wav*) that add unnecessary bulk, source files such as Photoshop docs, copyrighted materials you may have saved for reference, any goodies you might want to save for DLC (like character sheets or lossless meta-tagged music files), Git repository files, and *embarrassing-porn-collection-i-use-to-unwind-after-programming.tar.bz*.
-
-You can either move these items outside your project directory or, if that's not possible, as is the case with Git files, classify them as "None" to exclude them from your builds, like this:
+#### Ignoring files from builds
+Classifying files as "None" will ensure they are never included in your compiled game builds:
 
 ```python
 build.classify("*.flac", None)
 ```
 
-Ren'Py has various file patterns it ignores by default, including all the various error and log *txt* files it may have generated for you during development.
+Some example files you may want to exclude from builds:
+- Uncompressed versions of assets (e.g. original audio *.wav* files)
+- Source files (e.g. *.psd*)
+- Copyrighted materials you were using as placeholders or for reference
+- Potential DLC content (e.g. character sheets, lossless meta-tagged music files)
+- Original script (*.rpy*) files to prevent players from easily looking at your source files to find secrets or mod the game, as it will force them to use a decompiler tool like unrpyc.
 
-The default build settings included will also ignore Git files, OS-generated files (like *.DS_store*), and unused template files from this boilerplate.
+Note that Ren'Py has various file patterns it ignores by default, including all the various error and log *txt* files it generates during development.
 
-##### Recommendations
-1. By default, the template uses *version.txt* to populate `config.version` and push uploads with Butler. Do <u>not</u> exclude *version.txt* unless you changed these behaviors!
-1. Keep the *developer* folder in the build in order to test the compiled version of the game and to give beta testers console access.
-1. If you uncomment the line to ignore *.rpy* scripts, users will have to decompile your scripts using a tool like unrpyc. This may be desirable if you want to keep them from looking for spoilers or editing your scripts.
+Additionally, our project's default build settings ignore Git files, OS-generated files (e.g. *.DS_store*), and unused templates.
 
-#### Marking build-specific files (optional)
-Ren'Py sorts files for game builds in two layers. The first is lists, which are arbitrarily defined by specifying a second parameter to `build.classify()`.
+#### What not to exclude:
+
+- *version.txt* populates `config.version` *when the game loads* and is used to push uploads with Butler. Don't exclude it unless you changed these behaviors.
+- *developer* folder and its contents -- these let you easily test your game from within Steam and give your beta testers easy access to the Ren'Py console. (We will ignore it conditionally in a later step, when we're pushing builds to various platforms.)
+- @TODO old rpyc?
+
+### Marking build-specific files
+The other use of `build.classify()` is to sort files into lists, which will allow you to quickly include groups of files in specific builds.
+
+Ren'Py has a few built-in lists it sorts to by default, including:
 - "all" for general game files that are distributed regardless of platform
-- "renpy" for Ren'Py's engine files (don't touch this one!)
+- "renpy" for Ren'Py's engine files
 - "windows" for Windows-exclusive files
-- "linux" for Linux-exclusive files
-- "mac" for Mac-exclusive files
+- "linux" for Ubuntu-exclusive files
+- "mac" for macOS-exclusive files
 - "android" for Android-exclusive files
-- "ios" for iPhone-exclusive files
+- "ios" for iOS-exclusive files
 - "web" for web-exclusive files
 
-For a standard Itch/Steam release, you will not need to use the platform-specific lists Ren'Py provides, as the respective uploading tools work with uncompressed build folders and offer their own, final layer of file classification, which we will be messing with later.
+It uses these file lists to populate "packages," including:
+- "pc" (windows + linux + renpy + all)
+- "mac" (mac + renpy + all)
+- "android" (android + renpy + all)
+- "ios" (ios + renpy + all)
+- "web" (web + renpy + all)
 
-However, you will need to use them if you're building a *.zip* folder, such as when uploading to Game Jolt, or a web/mobile release.
+There's also a "markets" package that includes the files for Windows, Linux, and Mac. However, when built this way, your game will not have a macOS *Contents/Resources/autorun* directory. We'll instead be building separate Windows/Linux and macOS packages in order to preserve an ideal directory structure (and so you can easily opt out of a Mac build).
 
-The second layer Ren'Py provides is packages, which contain one or more of the above lists. The packages we will be using include:
-- "pc" for Windows/Ubuntu (windows + linux + renpy + all)
-- "mac" for Mac (mac + renpy + all)
-- "android" for Android (etc...)
-- "ios" for iPhone
-- "web" for RenPyWeb
+### Obfuscating your game files
+The `build.archive()` function packs your game files into one or more *.rpa* "archives" in the final build, which Ren'Py internally unpacks when it runs.
 
-While the built-in "markets" package includes the files for all three desktop platforms, building this way causes the Mac version to not have a *Contents/Resources/autorun* directory, instead relying on the directories at the same level as the executable, like the Windows/Linux versions do. This is a little awkward for Mac users and also I'm not sure if it works with notarization.
+You may want to do this to make the final build folder more organized, release game mods or patches as a single file, or discourage players from snooping through/editing game files.
 
-Again, for a standard Itch/Steam build flow, you will not need to mess with these.
+If you've done some heavy customization to the way your files are classified, you should try running a test build or two before packing things into archives to verify your build code works as intended. For example, separating "demo" versus "full version" content may lead to problems if a file declaring variables used by both gets sorted into the "full version only" file list!
 
-#### Obfuscating your game files (optional)
-In addition to ignoring uncompiled *.rpy* files, you can also make use of Ren'Py's basic "archiving" feature to prevent casual snooping in the game directory. `build.archive()` lets you pack files and folders into one big *.rpa*.
+The easiest way to archive files is to classify them into the built-in "archive" list:
 
-1. Use `build.classify()` to sort the files you plan to archive into a custom list. This list should not be one of Ren'Py's built-in packages. The list name will then appear inside the game folder as the name of your archive (e.g. the example below would become "win_bonus.rpa").
-	- If you use the name "archive", Ren'Py will add this to the "all" list for you, and you can ignore step 2.
-1. Use `build.archive()` to mark the list you just made as an archive, and then sort it into a list for packaging. By default, the archive will go in the "all" list.
 ```python
-## Step 1
-build.classify("game/images/ponies/**", "extremely_hardcore_pics")
-build.classify("game/images/windows_memes/**", "win_bonus")
-build.classify("game/sounds/birds/**", "archive")
-## Step 2
-# extremely_hardcore_pics.rpa will be in the "all" list
-build.archive("extremely_hardcore_pics")
-# win_bonus.rpa will only be in packages that use the "windows" list
-build.archive("win_bonus", "windows")
-# The birds/** files will appear in archive.rpa automatically.
+build.classify("game/extras/ponies/**", "archive")
 ```
 
-##### Recommendations
-1. Do not archive the *developer* folder. There's no reason to obfuscate it from yourself and your testers, and you'll need to upload the Steam/Itch command line scripts if you do.
-1. Do not archive the *help* folder or anything in it. Only Ren'Py can reference something packed in an *.rpa* archive.
-1. Before archiving your game content en masse, you may want to try a test build first, without archives, to see if your file patterns worked as intended. After that, you can uncomment the pattern I have set up to classify all your files under *game.rpa*, or write your own.
+This will create *archive.rpa* in your build folder. By default, files classified as "archive" are added to all builds.
+
+1. Use `build.classify()` to sort archive files into a custom list. The list name will be used as the name of the *.rpa* file.
+1. Use `build.archive()` to mark the list you just made as an archive, and then sort it into a list for packaging. By default, the archive will go in the "all" list.
+```python
+build.classify("game/images/ponies/**", "pony_list")
+# Omitting the second parameter will add "pony_list.rpa" to the "all" list:
+build.archive("pony_list")
+
+build.classify("game/images/clippy/**", "win_only_list")
+# Our Clippy archive will only be built on Windows packages:
+build.archive("win_only_list", "win")
+```
+
+#### What not to archive:
+Only Ren'Py game files in your *game* folder (your scripts, images, videos, and sounds) should be archived -- not internal files, files meant to be opened by users (such as the *help* folder), or anything a non-Ren'Py program would need to access.
+
+You should also leave the *developer* folder as-is -- there's no reason to obfuscate it from yourself and your testers, and you'll need to update the Steam/itch.io scripts if you do.
 
 ### Step 3. Building the game
-#### Package formats
-For distribution on Steam, Itch, and the like via command line, your game build should be a regular folder, and [not a zipped archive](https://itch.io/docs/butler/single-files.html). This is the default setup for the project template. However, if you're uploading a *.zip* somewhere and need to use the "pc" and "mac" packages, comment out the lines that change the package formats to a directory.
+The project template changes Ren'Py's default packages to use a directory rather than throw everything in a single zip. A single zip folder holding your game is useful for quick, manual uploads, but command-line tools [need an uncompressed folder](https://itch.io/docs/butler/single-files.html) to sort through your build files properly.
 
-#### Running the build script
-If you are publishing to Steam, make sure you have the Steamworks SDK downloaded.
+> If you're uploading a *.zip* somewhere and need to use Ren'Py's default "pc" and "mac" packages, comment out the lines in *build.rpy* that change the package formats to a directory.
 
-Adjust the variables in *tools/build.ps1*:
-1. `Steamworks` - Edit the "c://steamworks/" part to the location of the Steamworks SDK on your computer (or, if you're not pushing to Steam, edit the whole path to wherever you'd like the build folders to end up)
-1. `Renpy` - Edit "c://Program Files/RenPy" to point to the location of Ren'Py on your computer
-1. `ProjectDir` - Set to the name of your project's directory ("ProjectName" by default)
-1. `BuildDir` - Set to match `build.directory_name`.
-1. `BuildExe` - Set to match `build.executable_name`.
+Now let's run *tools/build.bat* in the command line to create a build of your game. Try running the game to verify that the proper files have been included.
 
-Run *tools/build.bat* to build from the command line. Ensure that the proper files have been included and that the game runs. 
-If you run the game after building, the usual log, persistent, and cache files will be generated. The various build scripts are set to ignore these, just in case.
+Note that running your compiled game will generate Ren'Py's usual persistent, text log, and cache files. You don't have to worry about deleting these, as the build scripts will ignore them automatically.
 
-### Step 4. Uploading the game
-#### Configuration & dry run
-For each platform, you may need to adjust the excluded file patterns depending on the needs of your game. 
-##### Steam settings
-If not publishing to Steam, remove the section labeled ":: (Steam) All Builds".
+### Step 4. Preparing to upload your builds
+By default, the upload scripts are set to do a dry run, meaning they will simulate uploading your game so you can verify everything is configured correctly without actually uploading anything!
 
-1. Move the *.vdf* files in *tools* to your Steamworks SDK folder, under *ContentBuilder/scripts*.
-1. Do a find/replace across the *ContentBuilder/scripts* directory to update the following variables:
-	- `{APP ID}` - Your app ID
-	- `{Comment}` - A comment for your first build, without quotations.
-	- `{STEAMWORKS}` - The location of Steamworks on your computer, without quotations or trailing slash.
-	- `{build.directory_name}` - The value of `build.directory_name`.
-	- `{build.executable_name}` - The value of `build.executable_name`.
-	- `{WINDOWS DEPOT ID}` - Your Windows-exclusive depot ID
-	- `{LINUX DEPOT ID}` - Your Linux-exclusive depot ID
-	- `{MAC DEPOT ID}` - Your Mac-exclusive depot ID 
-1. Adjust the variables in *tools/upload.bat*:
-	- `steamworks` - Edit "C:\\steamworks\" to point to the location of the Steamworks SDK on your computer (or, if you're not pushing to Steam, edit the whole path to wherever you'd like the build folders to end up).
-	- `steamlogin` - Set to the username of your [Steamworks build account](https://partner.steamgames.com/doc/sdk/uploading#Build_Account).
-	- `steampass` - Set to the password of your Steamworks build account.
+Run the scripts as-is, then correct any errors that may crop up until you can manage a successful dry run without issues. Each platform should print a list of what files will be uploaded for your game. Confirm these lists match your expectations for each platform.
 
-##### Itch.io settings
-If not publishing to itch.io/Itch, remove the sections following the ":: (Itch)" headings.
+### Step 5. Uploading for real
+Once you're confident about your upload configuration, you can disable the dry run settings.
 
-1. [Download and install Butler and add it to your path.](https://itch.io/docs/butler/installing.html)
-1. Adjust the variables in *tools/upload.bat*:
-	- itchbuilddir - Set to match `build.directory_name`.
-	- itchbuildexe - Set to match `buildexe`
-	- itchname - Set to match your Itch.io Username/Project handle.
+In *tools/win/upload.bat*:
+1. `itchdry` - Set this to `""`.
 
-While Steam has a buffer between pushing a build and publishing it live, itch.io will push your builds live immediately. Therefore you'll want to do a "dry run" to verify your upload settings before pushing a real build.
+In *{STEAMWORKS}/ContentBuilder/scripts/app.vdf*:
+1. `preview` - Set this to to `"0"`.
 
-Run the scripts as-is and then correct any errors that may crop up until you can manage a successful dry run without errors. Each platform should print a list of what files that would have been pushed if the upload was for real. Confirm these lists match your expectations for each platform.
-
-#### Uploading for real
-Once you're confident about your upload configuration, you can do it for real this time! To disable dry run:
-
-1. (*tools/win/upload.bat*) Set `itchdry` to an empty string.
-1. (*{STEAMWORKS}/ContentBuilder/scripts/app.vdf*) Set `preview` to "0".
-
-Run *upload.bat* one more time. YOU DID IT! YOU'RE A DEVELOPER NOW! Remember to push the build to the live branch on Steam after beta testing.
+Now it's time to upload your build for real.
+1. Run *upload.bat*.
+1. Test the game on Steam!
+1. Push the build to the live branch on Steam. (itch.io will make builds live right away.)
 
 ## Subsequent builds
-### Configuration
-#### Required steps
 1. Ensure `config.version` or `build.version` is incremented with each release. In semantic versioning (e.g. "1.2.3"), the first number denotes a major release, the second a minor update, and the third a maintenance patch.
-
-#### Maybe required steps
-##### Mac-exclusive
 1. Again, if not set to `build.version`, `CFBundleShortVersionString` needs to be incremented with every new release (i.e. something you would make patch notes for).
 
-#### Optional steps
 1. Update the comment in *app.vdf* to reflect this build.
-
-### Build/upload
-1. Run the build and upload scripts.
-1. Set the upload to the live branch on Steamworks.
-1. Happy dance!
 
 ## Resources
 - [Steam hardware survey](https://store.steampowered.com/hwsurvey)

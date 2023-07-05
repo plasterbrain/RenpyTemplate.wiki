@@ -38,9 +38,9 @@ bar value Preference("music volume")
 textbutton "+" action Increment("music volume")
 ```
 
-Where "music volume" is the name of the preference to adjust, as a string. It can also be a field in the persistent object (ex: "something" would adjust persistent.something). To adjust a general, non-persistent variable, add `store=store` to the parameters. The value of this variable should be
-
-Set **decrease** to True on the minus or back-facing button, to decrease the value.
+1. "music volume" is the name of the preference to adjust, as a string. It can also be a field in the persistent object (ex: "something" would adjust persistent.something).
+1. Set **decrease** to True on the minus or back-facing button, to decrease the value.
+1. To adjust a general, non-persistent variable, add `store=store` to the parameters.
 
 With volume sliders, the value will adjust by increments of .25 (out of a max value of 1.0 for 100% volume). To adjust this, or to specify the correct increment and range values for another variable or preference setting, use the **step** and **max** parameters.
 
